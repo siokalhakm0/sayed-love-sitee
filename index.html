@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>السيد ورحمه | موقعنا الخاص</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; min-height: 100vh;
+      background: radial-gradient(circle at top, #2a1026, #0f172a 65%);
+      color: #fff; display: flex; align-items: center; justify-content: center; padding: 20px;
+      overflow-x: hidden;
+    }
+    .card {
+      width: 100%; max-width: 490px; background: rgba(30, 41, 59, 0.92);
+      border: 1px solid rgba(251, 113, 133, 0.25); border-radius: 22px;
+      padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,.45); text-align: center;
+      position: relative; z-index: 2;
+    }
+    h1 { margin: 0 0 6px; color: #fb7185; font-size: 26px; }
+    .sub { color: #fda4af; font-size: 14px; margin-bottom: 14px; }
+    p { color: #e2e8f0; line-height: 1.75; margin: 8px 0; }
+    input, button {
+      width: 100%; padding: 13px 16px; border-radius: 14px; border: 0; font-size: 16px; margin-top: 10px;
+    }
+    input { background: #0f172a; color: #fff; text-align: center; }
+    button {
+      background: linear-gradient(135deg, #e11d48, #fb7185);
+      color: #fff; font-weight: 700; cursor: pointer;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706, #fbbf24);
+      color: #0f172a;
+    }
+    .hidden { display: none; }
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
+    .tab { padding: 10px 8px; font-size: 13px; margin: 0; background: #0f172a; color: #fda4af; border: 1px solid rgba(251,113,133,.25); }
+    .tab.active { background: linear-gradient(135deg, #e11d48, #fb7185); color: #fff; border: 0; }
+    .counter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
+    .box { background: #0f172a; border-radius: 12px; padding: 10px; }
+    .box b { display: block; font-size: 19px; color: #fda4af; }
+    .msg { background: #0f172a; border-radius: 14px; padding: 14px; margin-top: 10px; text-align: right; }
+    .badge { display: inline-block; background: rgba(244,63,94,.18); color: #fda4af; padding: 4px 10px; border-radius: 999px; font-size: 12px; margin-bottom: 6px; }
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
+    .gallery img { width: 100%; height: 135px; object-fit: cover; border-radius: 12px; background: #0f172a; }
+    .err { color: #fda4af; font-size: 14px; margin-top: 8px; }
+    .spark {
+      position: fixed; top: -20px; font-size: 20px; pointer-events: none; z-index: 1;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="lockScreen">
+    <h1>السيد ورحمه</h1>
+    <div class="sub">ركن خاص بالحب والذكريات</div>
+    <p>اكتب كلمة السر لفتح الموقع</p>
+    <input type="password" id="passInput" placeholder="الباسورد (2000)" />
+    <button onclick="unlock()">دخول</button>
+    <div class="err" id="errMsg"></div>
+  </div>
+
+  <div class="card hidden" id="siteScreen">
+    <h1>السيد ورحمه</h1>
+    <div class="sub">من تاريخ <strong>31/12/2026</strong></div>
+
+    <div class="tabs">
+      <button class="tab active" id="tabLove" onclick="showTab('love')">حب رحمه</button>
+      <button class="tab" id="tabNewYear" onclick="showTab('newyear')">السنة الجديدة</button>
+      <button class="tab" id="tabValentine" onclick="showTab('valentine')">الفلانتين</button>
+    </div>
+
+    <div id="sec-love">
+      <div class="counter" id="counter"></div>
+      <div class="msg">
+        <span class="badge">رسالة لرحمه</span>
+        <p>يا رحمه، وجودك في حياتي هو أجمل حاجة حصلتلي، وضحكتك بتهوّن أي تعب.</p>
+      </div>
+      <div class="msg">
+        <span class="badge">وعد</span>
+        <p>يا رحمه، مهما الدنيا اتغيرت ومهما عدّت السنين، هفضل دايمًا في ضهرك ومعاكي.</p>
+      </div>
+      <div class="msg">
+        <strong>الأغنية: شوفتك يوماتي</strong>
+        <audio id="player" controls preload="metadata" style="width:100%;margin-top:10px;">
+          <source src="song.mp3" type="audio/mpeg" />
+        </audio>
+        <div class="sub" style="margin-top:8px;">أو اختر ملف صوتي من جهازك للتجربة:</div>
+        <input type="file" id="audioFile" accept="audio/*" />
+      </div>
+      <div class="msg">
+        <strong>الصور (ارفع صور من جهازك):</strong>
+        <input type="file" id="imgFiles" accept="image/*" multiple />
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </div>
+
+    <div id="sec-newyear" class="hidden">
+      <div class="msg">
+        <span class="badge">احتفال السنة الجديدة</span>
+        <p>كل سنة وإنتِ معايا يا رحمه، سنة جديدة مليانة فرح وستر ونجاح لينا إحنا الاتنين.</p>
+        <div class="box" style="margin-top:10px;">
+          <b id="nyCountdown">--</b>
+          <span>العدّاد للسنة الجديدة القادمة</span>
+        </div>
+        <button class="btn-gold" onclick="celebrate('🎆')">إطلاق احتفال السنة الجديدة</button>
+      </div>
+    </div>
+
+    <div id="sec-valentine" class="hidden">
+      <div class="msg">
+        <span class="badge">14 فبراير • الفلانتين</span>
+        <p>في الفلانتين وقبله وبعده، إنتِ العيد وإنتِ الهدية يا رحمه.</p>
+        <div class="box" style="margin-top:10px;">
+          <b id="valCountdown">--</b>
+          <span>العدّاد للفلانتين القادم</span>
+        </div>
+        <button onclick="celebrate('❤️')">إرسال قلوب لرحمه</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PASS = "2000";
+    const START_DATE = new Date(2026, 11, 31, 0, 0, 0); // 31/12/2026
+
+    function unlock() {
+      const val = document.getElementById("passInput").value.trim();
+      if (val === PASS) {
+        document.getElementById("lockScreen").classList.add("hidden");
+        document.getElementById("siteScreen").classList.remove("hidden");
+        updateAll();
+        setInterval(updateAll, 1000);
+        celebrate("💖");
+      } else {
+        document.getElementById("errMsg").textContent = "الباسورد غلط، جرّب 2000.";
+      }
+    }
+
+    function showTab(name) {
+      ["love", "newyear", "valentine"].forEach(t => {
+        document.getElementById("sec-" + t).classList.toggle("hidden", t !== name);
+      });
+      document.getElementById("tabLove").classList.toggle("active", name === "love");
+      document.getElementById("tabNewYear").classList.toggle("active", name === "newyear");
+      document.getElementById("tabValentine").classList.toggle("active", name === "valentine");
+    }
+
+    function formatRemaining(target) {
+      const diff = Math.max(0, target - new Date());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor(diff / 3600000) % 24;
+      const m = Math.floor(diff / 60000) % 60;
+      const s = Math.floor(diff / 1000) % 60;
+      return `${d}ي : ${h}س : ${m}د : ${s}ث`;
+    }
+
+    function updateAll() {
+      const now = new Date();
+      let diff = Math.max(0, now - START_DATE);
+      const sec = Math.floor(diff / 1000) % 60;
+      const min = Math.floor(diff / 60000) % 60;
+      const hr = Math.floor(diff / 3600000) % 24;
+      const daysTotal = Math.floor(diff / 86400000);
+      const years = Math.floor(daysTotal / 365.25);
+      const days = Math.floor(daysTotal % 365.25);
+
+      document.getElementById("counter").innerHTML = `
+        <div class="box"><b>${years}</b>سنة</div>
+        <div class="box"><b>${days}</b>يوم</div>
+        <div class="box"><b>${hr}</b>ساعة</div>
+        <div class="box"><b>${min}</b>دقيقة</div>
+        <div class="box"><b>${sec}</b>ثانية</div>
+        <div class="box"><b>${daysTotal}</b>إجمالي الأيام</div>
+      `;
+
+      const nextYear = now.getMonth() === 0 && now.getDate() === 1 ? now.getFullYear() : now.getFullYear() + 1;
+      const nyTarget = new Date(nextYear, 0, 1, 0, 0, 0);
+      document.getElementById("nyCountdown").textContent = formatRemaining(nyTarget);
+
+      let valYear = now.getFullYear();
+      let valTarget = new Date(valYear, 1, 14, 0, 0, 0);
+      if (now > valTarget) valTarget = new Date(valYear + 1, 1, 14, 0, 0, 0);
+      document.getElementById("valCountdown").textContent = formatRemaining(valTarget);
+    }
+
+    function celebrate(icon) {
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement("div");
+        el.className = "spark";
+        el.textContent = icon;
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.animationDuration = (2 + Math.random() * 2.5) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 4600);
+      }
+    }
+
+    document.getElementById("audioFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (file) document.getElementById("player").src = URL.createObjectURL(file);
+    });
+
+    document.getElementById("imgFiles").addEventListener("change", (e) => {
+      const gal = document.getElementById("gallery");
+      gal.innerHTML = "";
+      [...e.target.files].forEach((file) => {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(file);
+        gal.appendChild(img);
+      });
+    });
+  </script>
+</body>
+</html>
